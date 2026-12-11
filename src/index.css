@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* KHAN FIT Luxury Brand Palette: Obsidian Slate + Signature Cyan-Teal (#00DFC8) */
+@theme {
+  --color-emerald-300: #67f5e6;
+  --color-emerald-400: #2cead7;
+  --color-emerald-500: #00dfc8;
+  --color-emerald-600: #00b4a6;
+  --color-emerald-700: #0d8f84;
+  --color-emerald-950: #062827;
+
+  --color-lime-300: #67f5e6;
+  --color-lime-400: #00dfc8;
+  --color-lime-500: #00b4a6;
+
+  --color-slate-950: #070b0e;
+  --color-slate-900: #0e1419;
+  --color-slate-800: #182129;
+}
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f3f7f8;
+    color: #0b1116;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .dark body {
+    background: radial-gradient(circle at 15% 10%, rgba(0, 223, 200, 0.08), transparent 35%),
+      radial-gradient(circle at 85% 90%, rgba(0, 180, 166, 0.07), transparent 40%),
+      #080c10;
+    color: #f8fafc;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.khan-glow-card {
+  border-color: rgba(0, 223, 200, 0.38);
+  box-shadow: 0 0 26px -10px rgba(0, 223, 200, 0.28);
+}
+
+.khan-btn-glow {
+  box-shadow: 0 0 22px -4px rgba(0, 223, 200, 0.45);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(0, 223, 200, 0.28);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 223, 200, 0.65);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
